@@ -1,0 +1,10 @@
+const links = document.querySelector(".links"), menu = document.querySelector("#menu"), theme = document.querySelector("#theme");
+document.querySelector("#year").textContent = new Date().getFullYear();
+menu.onclick = () => links.classList.toggle("open");
+theme.onclick = () => { document.body.classList.toggle("dark"); localStorage.theme = document.body.classList.contains("dark") ? "dark" : "light" };
+if (localStorage.theme === "dark") document.body.classList.add("dark");
+document.querySelectorAll(".links a").forEach(a => a.onclick = () => links.classList.remove("open"));
+document.querySelectorAll(".filters button").forEach(b => b.onclick = () => { document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active")); b.classList.add("active"); document.querySelectorAll(".projects article").forEach(c => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.c !== b.dataset.f)) });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("show") }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(x => io.observe(x));
+document.querySelector("#form").onsubmit = e => { e.preventDefault(); let f = new FormData(e.target), n = f.get("name"), m = f.get("msg"), em = f.get("email"); if (!n || !m || !em) return status.textContent = "Please fill all fields."; location.href = `mailto:abhiv@example.com?subject=Portfolio inquiry from ${encodeURIComponent(n)}&body=${encodeURIComponent(m + "\n\n" + em)}` };
